@@ -1,0 +1,7 @@
+# This repository contains a Docker image configuration (Dockerfile + config.json),
+# not a website. Without explicit settings, Netlify detects config.json as a Hugo
+# config file and runs `hugo`, which fails. These settings skip the build step and
+# publish only the `site` folder, so config.json is never served publicly.
+[build]
+  command = "echo 'No build step required'"
+  publish = "site"
